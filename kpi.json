@@ -1,0 +1,144 @@
+{
+  "uid": "kpi",
+  "title": "KPI panel",
+  "panels": [
+    {
+      "id": 1,
+      "title": "Latency L1",
+      "type": "timeseries",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "bf390452-12b6-4a1b-b95a-3e28f9408350"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 9
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms"
+        },
+        "overrides": []
+      },
+      "options": {},
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "bf390452-12b6-4a1b-b95a-3e28f9408350"
+          },
+          "query": "from(bucket:\"smarthome\") |> range(start:v.timeRangeStart, stop:v.timeRangeStop) |> filter(fn:(r)=> r._measurement==\"kpi\" and (r._field==\"l1_p50_ms\" or r._field==\"l1_p95_ms\")) |> group(columns:[\"_field\"]) |> sort(columns:[\"_time\"])"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Latency L2",
+      "type": "timeseries",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "bf390452-12b6-4a1b-b95a-3e28f9408350"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 12,
+        "h": 9
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms"
+        },
+        "overrides": []
+      },
+      "options": {},
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "bf390452-12b6-4a1b-b95a-3e28f9408350"
+          },
+          "query": "from(bucket:\"smarthome\") |> range(start:v.timeRangeStart, stop:v.timeRangeStop) |> filter(fn:(r)=> r._measurement==\"kpi\" and (r._field==\"l2_p50_ms\" or r._field==\"l2_p95_ms\")) |> group(columns:[\"_field\"]) |> sort(columns:[\"_time\"])"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Delivery ratio",
+      "type": "timeseries",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "bf390452-12b6-4a1b-b95a-3e28f9408350"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 9,
+        "w": 12,
+        "h": 9
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent"
+        },
+        "overrides": []
+      },
+      "options": {},
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "bf390452-12b6-4a1b-b95a-3e28f9408350"
+          },
+          "query": "from(bucket:\"smarthome\") |> range(start:v.timeRangeStart, stop:v.timeRangeStop) |> filter(fn:(r)=> r._measurement==\"kpi\" and (r._field==\"pdr_percent\")) |> group(columns:[\"_field\"]) |> sort(columns:[\"_time\"])"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Messages per second",
+      "type": "timeseries",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "bf390452-12b6-4a1b-b95a-3e28f9408350"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 9,
+        "w": 12,
+        "h": 9
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "options": {},
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "bf390452-12b6-4a1b-b95a-3e28f9408350"
+          },
+          "query": "from(bucket:\"smarthome\") |> range(start:v.timeRangeStart, stop:v.timeRangeStop) |> filter(fn:(r)=> r._measurement==\"kpi\" and (r._field==\"msgs_per_s\")) |> group(columns:[\"_field\"]) |> sort(columns:[\"_time\"])"
+        }
+      ]
+    }
+  ],
+  "templating": {
+    "list": []
+  },
+  "time": {
+    "from": "now-15m",
+    "to": "now"
+  },
+  "refresh": "5s",
+  "timezone": "browser",
+  "schemaVersion": 38
+}
